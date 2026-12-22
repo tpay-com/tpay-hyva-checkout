@@ -1,0 +1,13 @@
+includes:
+  - phpstan-baseline.neon
+
+parameters:
+  level: 5
+  paths:
+    - ../
+  excludePaths:
+    - ../.dev-tools/
+    - ../vendor/
+    - ../src/Test/
+  scanFiles:
+    - stubs/hyvaCheckout.min.stub

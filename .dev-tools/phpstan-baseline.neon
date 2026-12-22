@@ -1,0 +1,66 @@
+parameters:
+	ignoreErrors:
+		-
+			message: "#^Call to an undefined method Magento\\\\Checkout\\\\Model\\\\Session\\:\\:setData\\(\\)\\.$#"
+			count: 1
+			path: ../src/Model/CardDataSession.php
+
+		-
+			message: "#^Call to an undefined method Magento\\\\Checkout\\\\Model\\\\Session\\:\\:unsetData\\(\\)\\.$#"
+			count: 1
+			path: ../src/Model/CardDataSession.php
+
+		-
+			message: "#^Parameter \\#2 \\$value of method Magento\\\\Payment\\\\Model\\\\InfoInterface\\:\\:setAdditionalInformation\\(\\) expects string\\|null, true given\\.$#"
+			count: 1
+			path: ../src/Observer/CardDataToOrderPayment.php
+
+		-
+			message: "#^Call to an undefined method Magento\\\\Framework\\\\Event\\:\\:getLayout\\(\\)\\.$#"
+			count: 1
+			path: ../src/Observer/LayoutGenerateBlockAfter.php
+
+		-
+			message: "#^Cannot call method getTemplate\\(\\) on Magento\\\\Framework\\\\View\\\\Element\\\\AbstractBlock\\|true\\.$#"
+			count: 1
+			path: ../src/Observer/LayoutGenerateBlockAfter.php
+
+		-
+			message: "#^Call to an undefined method Tpay\\\\Magento2\\\\Api\\\\Data\\\\AliasInterface\\:\\:getData\\(\\)\\.$#"
+			count: 1
+			path: ../src/Payment/Method/Tpay.php
+
+		-
+			message: "#^Call to method withCustomEvent\\(\\) on an unknown class Hyva\\\\Checkout\\\\Model\\\\Magewire\\\\Component\\\\Evaluation\\\\ErrorEventMessage\\.$#"
+			count: 2
+			path: ../src/Payment/Method/Tpay.php
+
+		-
+			message: "#^Call to method withFailureResult\\(\\) on an unknown class Hyva\\\\Checkout\\\\Model\\\\Magewire\\\\Component\\\\Evaluation\\\\Validation\\.$#"
+			count: 2
+			path: ../src/Payment/Method/Tpay.php
+
+		-
+			message: "#^Method Tpay\\\\Magento\\\\Hyva\\\\Payment\\\\Method\\\\Tpay\\:\\:evaluateCompletion\\(\\) should return Hyva\\\\Checkout\\\\Model\\\\Magewire\\\\Component\\\\EvaluationResultInterface but returns Hyva\\\\Checkout\\\\Model\\\\Magewire\\\\Component\\\\Evaluation\\\\Success\\.$#"
+			count: 2
+			path: ../src/Payment/Method/Tpay.php
+
+		-
+			message: "#^Call to method withCustomEvent\\(\\) on an unknown class Hyva\\\\Checkout\\\\Model\\\\Magewire\\\\Component\\\\Evaluation\\\\ErrorEventMessage\\.$#"
+			count: 1
+			path: ../src/Payment/Method/TpayCard.php
+
+		-
+			message: "#^Call to method withFailureResult\\(\\) on an unknown class Hyva\\\\Checkout\\\\Model\\\\Magewire\\\\Component\\\\Evaluation\\\\Validation\\.$#"
+			count: 1
+			path: ../src/Payment/Method/TpayCard.php
+
+		-
+			message: "#^Method Tpay\\\\Magento\\\\Hyva\\\\Payment\\\\Method\\\\TpayCard\\:\\:evaluateCompletion\\(\\) should return Hyva\\\\Checkout\\\\Model\\\\Magewire\\\\Component\\\\EvaluationResultInterface but returns Hyva\\\\Checkout\\\\Model\\\\Magewire\\\\Component\\\\Evaluation\\\\Success\\.$#"
+			count: 2
+			path: ../src/Payment/Method/TpayCard.php
+
+		-
+			message: "#^Method Tpay\\\\Magento\\\\Hyva\\\\Payment\\\\Method\\\\TpayGeneric\\:\\:evaluateCompletion\\(\\) should return Hyva\\\\Checkout\\\\Model\\\\Magewire\\\\Component\\\\EvaluationResultInterface but returns Hyva\\\\Checkout\\\\Model\\\\Magewire\\\\Component\\\\Evaluation\\\\Success\\.$#"
+			count: 2
+			path: ../src/Payment/Method/TpayGeneric.php

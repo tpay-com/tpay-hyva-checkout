@@ -1,0 +1,16 @@
+<script>
+    window.addEventListener('checkout:init:evaluation', event => {
+        hyvaCheckout.evaluation.registerValidator('validateTpayBlikCode', (element, component) => {
+            let blikAlias = Boolean(component.get('blikAlias'));
+            if (blikAlias) {
+                return true;
+            }
+            let blikCode = component.get('blikCode');
+            if (blikCode !== null && blikCode !== undefined && '' !== blikCode.toString() && !/^\d{6}$/.test(blikCode.toString())) {
+                return false;
+            }
+            return true;
+        })
+    })
+</script>
+<?php $hyvaCsp->registerInlineScript() ?>

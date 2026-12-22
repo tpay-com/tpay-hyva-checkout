@@ -1,0 +1,14 @@
+<script>
+    window.addEventListener('checkout:init:evaluation', event => {
+        hyvaCheckout.evaluation.registerValidator('validateTpayCardData', (element, component) => {
+            let hasToken = Boolean(component.get('hasToken'));
+            let saved = component.get('saved');
+            let normalizedSaved = saved === null || saved === undefined ? '' : String(saved);
+            if (normalizedSaved === '' || normalizedSaved === 'new_card' || normalizedSaved === '0') {
+                return hasToken;
+            }
+            return true;
+        })
+    })
+</script>
+<?php $hyvaCsp->registerInlineScript() ?>

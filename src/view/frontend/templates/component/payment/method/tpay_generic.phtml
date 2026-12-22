@@ -1,0 +1,38 @@
+<?php
+declare(strict_types=1);
+
+/** @var Template $block */
+/** @var TpayGeneric $magewire */
+/** @var Escaper $escaper */
+
+use Tpay\Magento\Hyva\Payment\Method\TpayGeneric;
+use Magento\Framework\Escaper;
+use Magento\Framework\View\Element\Template;
+
+
+$tosId = 'tpay_accept_tos_'.preg_replace('/[^a-zA-Z0-9_-]/', '_', (string) $block->getNameInLayout());
+?>
+<div>
+    <div class="checkout-agreements-block">
+        <div class="TpayRegulations tpay-regulations-offset">
+            <input
+                    class="cursor-pointer"
+                    type="checkbox"
+                    checked
+                    name="accept_tos"
+                    id="<?= $escaper->escapeHtmlAttr($tosId) ?>"
+            />
+            <label for="<?= $escaper->escapeHtmlAttr($tosId) ?>">
+                <span><?= $escaper->escapeHtml(__('By paying, you accept ')) ?></span>
+                <a target="_blank" rel="noopener noreferrer" href="<?= $escaper->escapeUrl($magewire->getTerms()) ?>"><?= $escaper->escapeHtml(__('regulations')) ?></a>.<br>
+                <span>
+                        <?= $escaper->escapeHtml(__(
+                            'The personal data administrator is Krajowy Integrator Płatności S.A with its registered office in Poznań. '
+                        ))
+                                            ?>
+                    </span><br>
+                <a target="_blank" rel="noopener noreferrer" href="<?= $escaper->escapeUrl($magewire->getRegulations()) ?>"><?= $escaper->escapeHtml(__('Show full content')) ?></a>.
+            </label>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,14 @@
+<script>
+    window.addEventListener('checkout:init:evaluation', event => {
+        hyvaCheckout.evaluation.registerValidator('validateTpayMethodSelection', (element, component) => {
+            let blikCode = component.get('blikCode');
+            let group = Number(component.get('group') || 0);
+            let blikAlias = component.get('blikAlias');
+            if (!blikCode && group < 1 && !blikAlias) {
+                return false;
+            }
+            return true;
+        });
+    })
+</script>
+<?php $hyvaCsp->registerInlineScript() ?>
